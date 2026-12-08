@@ -1,6 +1,7 @@
 #
 # Near Field Communication (NFC) devices
 #
+
 config SAMSUNG_NFC
 	tristate "Samsung NFC driver for module build"
 	default n

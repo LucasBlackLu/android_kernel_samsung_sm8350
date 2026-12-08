@@ -431,6 +431,7 @@ static void __qrtr_node_release(struct kref *kref)
 	kthread_stop(node->task);
 
 	skb_queue_purge(&node->rx_queue);
+	kfree(node->no_wake_svc.arr);
 	kfree(node);
 }
 
@@ -1014,6 +1015,46 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
 		qrtr_port_put(ipc);
 	}
 
+	qrtr_log_rx_msg(node, skb);
+	/* All control packets and non-local destined data packets should be
+	 * queued to the worker for forwarding handling.
+	 */
+	if (cb->type != QRTR_TYPE_DATA || cb->dst_node != qrtr_local_nid) {
+		skb_queue_tail(&node->rx_queue, skb);
+		kthread_queue_work(&node->kworker, &node->read_data);
+		pm_wakeup_ws_event(node->ws, qrtr_wakeup_ms, true);
+	} else {
+		ipc = qrtr_port_lookup(cb->dst_port);
+		if (!ipc) {
+			kfree_skb(skb);
+			return -ENODEV;
+		}
+
+		if (node->nid == 5) {
+			svc_id = qrtr_get_service_id(cb->src_node, cb->src_port);
+			if (svc_id > 0) {
+				for (i = 0; i < node->no_wake_svc.size; i++) {
+					if (svc_id == node->no_wake_svc.arr[i]) {
+						wake = false;
+						break;
+					}
+				}
+			}
+		}
+
+		if (sock_queue_rcv_skb(&ipc->sk, skb))
+			goto err;
+
+		/**
+		 * Force wakeup for all packets except for sensors and blacklisted services
+		 * from adsp side
+		 */
+		if ((node->nid != 9 && node->nid != 5) ||
+		    (node->nid == 5 && wake))
+			pm_wakeup_ws_event(node->ws, qrtr_wakeup_ms, true);
+
+		qrtr_port_put(ipc);
+	}
 	return 0;
 
 err:
