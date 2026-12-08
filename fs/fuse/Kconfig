@@ -37,9 +37,26 @@ config VIRTIO_FS
 	  host.
 
 	  If you want to share files between guests or with the host, answer Y
-          or M.
+	  or M.
 
-config FUSE_SUPPORT_STLOG
-	bool "Enable storage log"
+config FUSE_DAX
+	bool "Virtio Filesystem Direct Host Memory Access support"
 	default y
-	depends on FUSE_FS && PROC_STLOG
+	select INTERVAL_TREE
+	depends on VIRTIO_FS
+	depends on FS_DAX
+	depends on DAX_DRIVER
+	help
+	  This allows bypassing guest page cache and allows mapping host page
+	  cache directly in guest address space.
+
+	  If you want to allow mounting a Virtio Filesystem with the "dax"
+	  option, answer Y.
+
+config FUSE_BPF
+	bool "Adds BPF to fuse"
+	depends on FUSE_FS
+	depends on BPF
+	help
+	  Extends FUSE by adding BPF to prefilter calls and potentially pass to a
+	  backing file system

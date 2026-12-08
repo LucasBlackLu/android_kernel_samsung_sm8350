@@ -613,9 +613,6 @@ struct mmc_host {
 	int (*sdcard_uevent)(struct mmc_card *card);
 #endif
 
-#if defined(CONFIG_SDC_QTI)
-	atomic_t active_reqs;
-#endif
 	unsigned long		private[0] ____cacheline_aligned;
 };
 
