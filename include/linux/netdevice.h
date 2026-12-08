@@ -67,6 +67,7 @@ struct mpls_dev;
 struct udp_tunnel_info;
 struct udp_tunnel_nic_info;
 struct udp_tunnel_nic;
+struct ip_tunnel_parm;
 struct bpf_prog;
 struct xdp_buff;
 
@@ -2137,10 +2138,17 @@ struct net_device {
 	bool			proto_down;
 	unsigned		wol_enabled:1;
 
+	struct list_head	net_notifier_list;
+
 #if IS_ENABLED(CONFIG_MACSEC)
 	/* MACsec management functions */
 	const struct macsec_ops *macsec_ops;
 #endif
+	const struct udp_tunnel_nic_info	*udp_tunnel_nic_info;
+	struct udp_tunnel_nic	*udp_tunnel_nic;
+
+	/* protected by rtnl_lock */
+	struct bpf_xdp_entity	xdp_state[__MAX_XDP_MODE];
 
 	ANDROID_KABI_RESERVE(1);
 	ANDROID_KABI_RESERVE(2);
