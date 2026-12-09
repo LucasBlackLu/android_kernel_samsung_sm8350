@@ -429968,6 +429968,13 @@ function {
   parameter_id: 0x1c898f28
 }
 function {
+  id: 0x9be58cbd
+  return_type_id: 0x6720d32f
+  parameter_id: 0x18bd6530
+  parameter_id: 0x13580d6c
+  parameter_id: 0x1d5bae2a
+}
+function {
   id: 0x9be5a92d
   return_type_id: 0x6720d32f
   parameter_id: 0x18bd6530
@@ -456064,6 +456071,15 @@ elf_symbol {
   full_name: "__traceiter_android_vh_tune_swappiness"
 }
 elf_symbol {
+  id: 0xb08da839
+  name: "__traceiter_android_vh_tune_swappiness_memcg"
+  is_defined: true
+  symbol_type: FUNCTION
+  crc: 0x661b383b
+  type_id: 0x9be58cbd
+  full_name: "__traceiter_android_vh_tune_swappiness_memcg"
+}
+elf_symbol {
   id: 0x8af2b51e
   name: "__traceiter_android_vh_typec_tcpm_log"
   is_defined: true
@@ -464846,6 +464862,15 @@ elf_symbol {
   crc: 0x7c5aa8a7
   type_id: 0x18ccbd2c
   full_name: "__tracepoint_android_vh_tune_swappiness"
+}
+elf_symbol {
+  id: 0xfbd35f3b
+  name: "__tracepoint_android_vh_tune_swappiness_memcg"
+  is_defined: true
+  symbol_type: OBJECT
+  crc: 0x7c5aa8a7
+  type_id: 0x18ccbd2c
+  full_name: "__tracepoint_android_vh_tune_swappiness_memcg"
 }
 elf_symbol {
   id: 0x6436c788
@@ -540111,6 +540136,7 @@ interface {
   symbol_id: 0x351ae4d8
   symbol_id: 0x39155e73
   symbol_id: 0x3947ecb4
+  symbol_id: 0xb08da839
   symbol_id: 0x8af2b51e
   symbol_id: 0xaa213206
   symbol_id: 0xd184256d
@@ -541087,6 +541113,7 @@ interface {
   symbol_id: 0xfa2b4906
   symbol_id: 0x49b955bd
   symbol_id: 0xfe6b6962
+  symbol_id: 0xfbd35f3b
   symbol_id: 0x6436c788
   symbol_id: 0xf09ef4d0
   symbol_id: 0xb66d855b
