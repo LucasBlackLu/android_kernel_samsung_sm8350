@@ -2,9 +2,6 @@ name: Build
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - 'kernelsu'
 
 permissions:
   contents: write
