@@ -1,0 +1,68 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'kernelsu'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [SM-G9910, SM-G9960, SM-G9980]
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up build environment
+        run: |
+          sudo apt update
+          DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
+            attr ccache clang golang libbrotli-dev \
+            libgtest-dev libprotobuf-dev libunwind-dev libusb-1.0-0-dev libzstd-dev \
+            linux-modules-extra-$(uname -r) build-essential lld ninja-build protobuf-compiler zipalign gcc-aarch64-linux-gnu
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch AOSP Clang
+        run: |
+          wget https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main/clang-r530567.tar.gz -O aosp-clang.tar.gz
+          mkdir clang && tar -xf aosp-clang.tar.gz -C clang && rm -rf aosp-clang.tar.gz
+
+      - name: Fetch AnyKernel3
+        run: git clone https://github.com/LucasBlackLu/AnyKernel3 -b samsung ./AnyKernel3
+
+      - name: Build Kernel Clean
+        run: |
+          source ./build_script.sh ${{ matrix.target }}
+          mkdir -p release && cp ./AnyKernel3/Lavender* release/
+
+      - name: Clean Kernel Source
+        run: make mrproper ARCH=arm64 LLVM=1
+
+      - name: Build Kernel With KSU
+        run: |
+          source ./build_script.sh ${{ matrix.target }} --ksu
+          cp ./AnyKernel3/Lavender* release/
+
+      - name: Publish to GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          name: Kernel-CI_${{ github.run_id }}_${{ matrix.target }}
+          tag_name: ${{ github.run_id }}-${{ matrix.target }}
+          body: |
+            Kernel: 5.4.274
+            Clang: AOSP clang-r530567
+            Device: ${{ matrix.target }}
+            KernelSU: included in *_KSU_* zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
