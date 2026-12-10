@@ -17,10 +17,17 @@
 #include <linux/bsearch.h>
 #include <linux/dev_ril_bridge.h>
 #include "cam_sensor_mipi.h"
+#if defined(CONFIG_SEC_P3Q_PROJECT)
+#include "cam_sensor_adaptive_mipi_wide_p3q.h"
+#include "cam_sensor_adaptive_mipi_uw_p3q.h"
+#include "cam_sensor_adaptive_mipi_tele_p3q.h"
+#include "cam_sensor_adaptive_mipi_front_p3q.h"
+#else
 #include "cam_sensor_adaptive_mipi_wide.h"
 #include "cam_sensor_adaptive_mipi_uw.h"
 #include "cam_sensor_adaptive_mipi_tele.h"
 #include "cam_sensor_adaptive_mipi_front.h"
+#endif
 #include "cam_sensor_adaptive_mipi_front_top.h"
 #include "cam_sensor_dev.h"
 
