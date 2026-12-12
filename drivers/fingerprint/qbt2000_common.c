@@ -341,8 +341,10 @@ static int qbt2000_enable_wuhb(struct qbt2000_drvdata *drvdata)
 
 	if (drvdata->fd_gpio.gpio) {
 		if (drvdata->enabled_wuhb) {
-			rc = -EINVAL;
-			pr_err("already enabled wuhb\n");
+			/* Idempotent: the vendor library re-arms the wait by
+			 * calling enable/disable in pairs and treats EINVAL as
+			 * a fatal system failure. */
+			pr_info("already enabled wuhb\n");
 		} else {
 			enable_irq(drvdata->fd_gpio.irq);
 			enable_irq_wake(drvdata->fd_gpio.irq);
@@ -373,8 +375,8 @@ static int qbt2000_disable_wuhb(struct qbt2000_drvdata *drvdata)
 			disable_irq_wake(drvdata->fd_gpio.irq);
 			drvdata->enabled_wuhb = false;
 		} else {
-			rc = -EINVAL;
-			pr_err("already disabled wuhb\n");
+			/* Idempotent, see qbt2000_enable_wuhb(). */
+			pr_info("already disabled wuhb\n");
 		}
 	}
 	return rc;
