@@ -63,12 +63,12 @@ DST_TELE_FILES = $(srctree)/techpack/camera/drivers/cam_sensor_module/cam_sensor
 DST_FRONT_FILES = $(srctree)/techpack/camera/drivers/cam_sensor_module/cam_sensor/cam_sensor_adaptive_mipi_front.h
 DST_FRONT_TOP_FILES = $(srctree)/techpack/camera/drivers/cam_sensor_module/cam_sensor/cam_sensor_adaptive_mipi_front_top.h
 
-#Copy sensor header for adaptive mipi
-$(info camera_adaptive_mipi="$(shell cp -f $(SRC_WIDE_FILES) $(DST_WIDE_FILES))")
-$(info camera_adaptive_mipi="$(shell cp -f $(SRC_UW_FILES) $(DST_UW_FILES))")
-$(info camera_adaptive_mipi="$(shell cp -f $(SRC_TELE_FILES) $(DST_TELE_FILES))")
-$(info camera_adaptive_mipi="$(shell cp -f $(SRC_FRONT_FILES) $(DST_FRONT_FILES))")
-$(info camera_adaptive_mipi="$(shell cp -f $(SRC_FRONT_TOP_FILES) $(DST_FRONT_TOP_FILES))")
+# Copy sensor header for adaptive mipi (silent; guarded so unset sources are skipped)
+$(if $(strip $(SRC_WIDE_FILES)),$(shell cp -f $(SRC_WIDE_FILES) $(DST_WIDE_FILES)))
+$(if $(strip $(SRC_UW_FILES)),$(shell cp -f $(SRC_UW_FILES) $(DST_UW_FILES)))
+$(if $(strip $(SRC_TELE_FILES)),$(shell cp -f $(SRC_TELE_FILES) $(DST_TELE_FILES)))
+$(if $(strip $(SRC_FRONT_FILES)),$(shell cp -f $(SRC_FRONT_FILES) $(DST_FRONT_FILES)))
+$(if $(strip $(SRC_FRONT_TOP_FILES)),$(shell cp -f $(SRC_FRONT_TOP_FILES) $(DST_FRONT_TOP_FILES)))
 
 cameratree := $(srctree)/techpack/camera/drivers
 
@@ -316,6 +316,5 @@ camera-y += camera_main.o
 obj-$(CONFIG_SPECTRA_CAMERA) += camera.o
 
 ifeq ($(CONFIG_SPECTRA_CAMERA),m)
-$(info "SPECTRA CAMERA IS BUILT AS DLKM")
 BOARD_VENDOR_KERNEL_MODULES +=  $(KERNEL_MODULES_OUT)/camera.ko
 endif

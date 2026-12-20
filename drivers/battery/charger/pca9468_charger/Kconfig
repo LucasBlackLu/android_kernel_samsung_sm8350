@@ -16,10 +16,6 @@ config SEC_PD
 	 To see pdo related functions,
 	 refer to sec_pd.h
 
-config REGMAP
-	default y
-	bool
-
 endif
 
 config CHARGER_PCA9468

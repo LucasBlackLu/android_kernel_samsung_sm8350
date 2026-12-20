@@ -58,7 +58,6 @@ endif
 LOG_ENABLE = TRUE
 
 ifeq "$(LOG_ENABLE)" "TRUE"
-  $(warning LOG_ENABLE=$(LOG_ENABLE))
   ccflags-y += -DVL53L5_KERNEL_LOG
 endif
 
@@ -73,7 +72,6 @@ ccflags-y	+= -I$(srctree)/drivers/sensors/vl53l5/algo/inc
 ccflags-y	+= -Wall -Werror -Wno-missing-braces
 
 ifeq "$(OFFSET_CAL_ENABLE)" "TRUE"
-  $(warning OFFSET_CAL_ENABLE=$(OFFSET_CAL_ENABLE))
   ccflags-y += -DVL53L5_OFFSET_CAL
 endif
 
@@ -82,28 +80,23 @@ ccflags-y += -DVL53L5_WORKER
 endif
 
 ifeq "$(BUILD_TYPE)" "DEBUG"
-  $(warning BUILD_TYPE=$(BUILD_TYPE))
   ccflags-y += -DDEBUG
 endif
 
 ifeq "$(BUILD_TYPE)" "RELEASE"
-  $(warning BUILD_TYPE=$(BUILD_TYPE))
 endif
 
 ifeq "$(LOG_ENABLE)" "TRUE"
-  $(warning LOG_ENABLE=$(LOG_ENABLE))
   ccflags-y += -DVL53L5_KERNEL_LOG
 
 endif
 
 ifeq "$(LEGACY_CODE)" "TRUE"
-  $(warning LEGACY_CODE=$(LEGACY_CODE))
   ccflags-y += -DSTM_VL53L5_SUPPORT_LEGACY_CODE
 endif
 
 
 ifeq "$(PSEUDO_SINGLE_ZONE)" "TRUE"
-  $(warning PSEUDO_SINGLE_ZONE=$(PSEUDO_SINGLE_ZONE))
   ccflags-y += -DSTM_VL53L5_SUPPORT_PSEUDO_SINGLE_ZONE
 endif
 
