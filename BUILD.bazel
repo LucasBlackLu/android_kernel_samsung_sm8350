@@ -222,6 +222,7 @@ filegroup(
         "gki/aarch64/symbols/vivo",
         "gki/aarch64/symbols/wonder",
         "gki/aarch64/symbols/xiaomi",
+        "gki/aarch64/symbols/xiaomi_wear",
         "gki/aarch64/symbols/zte",
     ],
     visibility = ["//visibility:public"],
