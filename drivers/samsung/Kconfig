@@ -1,0 +1,162 @@
+config SAMSUNG_PRODUCT_SHIP
+	bool "set up for product shipping"
+	default n
+
+config SAMSUNG_USER_TRIAL
+	bool "set up for user trial"
+	default n
+
+config SEC_BSP
+	bool "Samsung BSP Feature"
+	default n
+	help
+	  Samsung BSP Feature.
+
+config DRV_SAMSUNG
+	tristate "Samsung sec class/sysfs Feature"
+	default n
+	help
+	  Samsung sysfs name 'sec' directory create
+
+config SEC_DEBUG
+	tristate "Enable Samsung Debugging features"
+	default n
+
+config SEC_PARAM
+	tristate "Enable Param modification"
+	default n
+	help
+	  Samsung TN Param Feature.
+
+config SEC_MPARAM
+	tristate "Enable Module Param modification"
+	default n
+	help
+	  Samsung TN Param Feature.
+	  
+config SEC_PARAM_SIZE
+	hex "Param Partition Size default 10MB"
+	default 0xA00000
+	help
+	  Samsung Param Partition Size.
+
+config SEC_VTS_TEST
+	bool "VTS TEST"
+	default n
+	help
+	  This option notices this binary for VTS test.
+
+config SEC_SYSUP
+	tristate "Samsung System Update"
+	default n
+	help
+	  Samsung system update Feature.
+
+config SEC_FACTORY_INTERPOSER
+	bool "Samsung Factory interposer binary"
+	default n
+	help
+	  Samsung Factory interposer binary.
+
+config SEC_EXT
+	bool "Samsung TN extension Feature"
+	default y
+
+config SAMSUNG_LMKD_DEBUG
+	bool "record lmkd kill history"
+	default y
+	help
+	  record lmkd kill history
+
+menu "Samsung Factory Feature"
+config SEC_FACTORY
+	bool "when it comes to sec factory mode"
+	default n
+	select SEC_DEBUG_FORCE_ERROR
+	select SEC_PANIC_PCIE_ERR
+	select SEC_PCIE_KEEP_LINKBW
+	select SEC_GPIO_DVS
+	select EDAC_KRYO_ARM64_PANIC_ON_CE
+	select CNSS2_DEBUG
+	help
+	  It will support a sec factory mode
+endmenu
+
+source "drivers/samsung/debug/Kconfig"
+source "drivers/samsung/misc/Kconfig"
+source "drivers/samsung/quest/Kconfig"
+
+config SEC_CLASS_TEST
+	bool "KUnit test for sec_class_test"
+	depends on SEC_KUNIT
+	help
+	  TODO: Describe config fully.
+
+
+# Ported from arch/arm64/Kconfig.projects (Samsung)
+config SEC_O1Q_PROJECT
+	bool "Samsung O1Q Project"
+	default n
+	help
+	  Support for Samsung O1Q Project
+
+config MACH_O1Q_CHN_OPENX
+	bool "Samsung O1Q CHN OPENX"
+	default n
+	help
+	  Support for Samsung O1Q CHN OPENX device.
+
+config MACH_O1Q_CHN_HKX
+	bool "Samsung O1Q CHN HKX"
+	default n
+	help
+	  Support for Samsung O1Q CHN HKX device.
+
+config SEC_T2Q_PROJECT
+	bool "Samsung T2Q Project"
+	default n
+	help
+	  Support for Samsung T2Q Project
+
+config MACH_T2Q_CHN_OPENX
+	bool "Samsung T2Q CHN OPENX"
+	default n
+	help
+	  Support for Samsung T2Q CHN OPENX device.
+
+config MACH_T2Q_CHN_HKX
+	bool "Samsung T2Q CHN HKX"
+	default n
+	help
+	  Support for Samsung T2Q CHN HKX device.
+
+config SEC_P3Q_PROJECT
+	bool "Samsung P3Q Project"
+	default n
+	help
+	  Support for Samsung P3Q Project
+
+config MACH_P3Q_CHN_OPENX
+	bool "Samsung P3Q CHN OPENX"
+	default n
+	help
+	  Support for Samsung P3Q CHN OPENX device.
+
+config MACH_P3Q_CHN_HKX
+	bool "Samsung P3Q CHN HKX"
+	default n
+	help
+	  Support for Samsung P3Q CHN HKX device.
+
+# Ported from arch/arm64/Kconfig.debug (Samsung)
+config SEC_PM
+	tristate "Samsung PowerManagement Feature"
+	default n
+	help
+	  Samsung PowerManagement Feature.
+
+config SEC_PM_QCOM
+	tristate "Samsung PowerManagement Feature for QCOM"
+	default n
+	help
+	  Samsung PowerManagement Feature for QCOM.
