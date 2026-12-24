@@ -349,11 +349,8 @@ quiet_cmd_gzip = GZIP    $@
 # Bzip2 and LZMA do not include size in file... so we have to fake that;
 # append the size as a 32-bit littleendian number as gzip does.
 size_append = printf $(shell						\
-dec_size=0;								\
-for F in $(real-prereqs); do					\
-	fsize=$$($(CONFIG_SHELL) $(srctree)/scripts/file-size.sh $$F);	\
-	dec_size=$$(expr $$dec_size + $$fsize);				\
-done;									\
+dec_size=$$(stat -c %s $(real-prereqs) 2>/dev/null |			\
+	awk '{ s += $$1 } END { printf "%d", s + 0 }');			\
 printf "%08x\n" $$dec_size |						\
 	sed 's/\(..\)/\1 /g' | {					\
 		read ch0 ch1 ch2 ch3;					\

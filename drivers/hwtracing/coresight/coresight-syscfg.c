@@ -1074,7 +1074,7 @@ int cscfg_csdev_enable_active_config(struct coresight_device *csdev,
 	 */
 	spin_lock_irqsave(&csdev->cscfg_csdev_lock, flags);
 	list_for_each_entry(config_csdev_item, &csdev->config_csdev_list, node) {
-		config_desc = config_csdev_item->config_desc;
+		config_desc = (struct cscfg_config_desc *)config_csdev_item->config_desc;
 		if (((unsigned long)config_desc->event_ea->var == cfg_hash) &&
 				cscfg_config_desc_get(config_desc)) {
 			config_csdev_active = config_csdev_item;
@@ -1155,7 +1155,7 @@ void cscfg_csdev_disable_active_config(struct coresight_device *csdev)
 	/* true if there was an enabled active config */
 	if (config_csdev) {
 		cscfg_csdev_disable_config(config_csdev);
-		cscfg_config_desc_put(config_csdev->config_desc);
+		cscfg_config_desc_put((struct cscfg_config_desc *)config_csdev->config_desc);
 	}
 }
 EXPORT_SYMBOL_GPL(cscfg_csdev_disable_active_config);

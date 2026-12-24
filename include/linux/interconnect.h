@@ -9,6 +9,7 @@
 
 #include <linux/mutex.h>
 #include <linux/types.h>
+#include <linux/err.h>
 
 /* macros for converting to icc units */
 #define Bps_to_icc(x)	((x) / 1000)
