@@ -30,15 +30,6 @@
  * match, but GPIO controllers are free to translate their own flags to
  * Linux-specific in their .xlate callback. Though, 1:1 mapping is recommended.
  */
-enum of_gpio_flags {
-	OF_GPIO_ACTIVE_LOW = 0x1,
-	OF_GPIO_SINGLE_ENDED = 0x2,
-	OF_GPIO_OPEN_DRAIN = 0x4,
-	OF_GPIO_TRANSITORY = 0x8,
-	OF_GPIO_PULL_UP = 0x10,
-	OF_GPIO_PULL_DOWN = 0x20,
-	OF_GPIO_PULL_DISABLE = 0x40,
-};
 
 /**
  * of_gpio_named_count() - Count GPIOs for a device
@@ -63,11 +54,12 @@ enum of_gpio_flags {
  * The above example defines four GPIOs, two of which are not specified.
  * This function will return '4'
  */
-static int of_gpio_named_count(const struct device_node *np,
-			       const char *propname)
+int of_gpio_named_count(const struct device_node *np,
+			const char *propname)
 {
 	return of_count_phandle_with_args(np, propname, "#gpio-cells");
 }
+EXPORT_SYMBOL_GPL(of_gpio_named_count);
 
 /**
  * of_gpio_spi_cs_get_count() - special GPIO counting for SPI
@@ -449,6 +441,20 @@ out:
  * GPIO number to use with Linux generic GPIO API, or one of the errno
  * value on the error condition.
  */
+int of_get_named_gpio_flags(struct device_node *np, const char *list_name,
+			    int index, enum of_gpio_flags *flags)
+{
+	struct gpio_desc *desc;
+
+	desc = of_get_named_gpiod_flags(np, list_name, index, flags);
+
+	if (IS_ERR(desc))
+		return PTR_ERR(desc);
+	else
+		return desc_to_gpio(desc);
+}
+EXPORT_SYMBOL_GPL(of_get_named_gpio_flags);
+
 int of_get_named_gpio(const struct device_node *np, const char *propname,
 		      int index)
 {

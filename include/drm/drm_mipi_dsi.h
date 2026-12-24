@@ -41,6 +41,10 @@ struct mipi_dsi_msg {
 
 	size_t rx_len;
 	void *rx_buf;
+
+	/* Samsung Display extensions */
+	u32 ctrl;
+	u32 wait_ms;
 };
 
 bool mipi_dsi_packet_format_is_short(u8 type);

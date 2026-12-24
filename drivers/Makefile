@@ -195,3 +195,52 @@ obj-$(CONFIG_CDX_BUS)		+= cdx/
 obj-$(CONFIG_DPLL)		+= dpll/
 
 obj-$(CONFIG_S390)		+= s390/
+
+
+
+# --- Samsung driver directories ---
+obj-y += samsung/
+obj-$(CONFIG_ADSP_FACTORY) += adsp_factory/
+obj-$(CONFIG_SENSORS_SSC) += sensors/
+obj-$(CONFIG_SPU_VERIFY) += spu_verify/
+obj-y += battery/charger/max77705_charger/
+obj-y += battery/charger/pca9468_charger/
+obj-y += battery/common/
+obj-y += battery/fuelgauge/max77705_fuelgauge/
+obj-y += battery/wireless/
+obj-y += fingerprint/
+obj-y += hwmon/sec_thermistor/
+obj-y += input/input_boost/
+obj-y += input/misc/hall/
+obj-y += input/sec_input/
+obj-y += input/sec_input/slsi/
+obj-y += knox/
+obj-y += mfd/maxim/
+obj-y += misc/drb/
+obj-y += muic/common/
+obj-y += net/dropdump/
+obj-y += nfc/nfc_logger/
+obj-y += nfc/snvm/
+obj-y += optics/
+obj-y += perf_mgr/
+obj-y += pwm/pwm-gpclk/
+obj-y += regulator/pmic_class/
+obj-y += regulator/s2mpb02/
+obj-y += security/samsung/five_tee_driver/
+obj-y += security/samsung/icdrv/
+obj-y += security/samsung/tzic/
+obj-y += sti/abc/
+obj-y += usb/typec/common/
+obj-y += usb/typec/manager/
+obj-y += usb/typec/maxim/
+obj-y += regulator/s2dos05/
+obj-y += uwb/
+obj-y += uwb/uwb_logger/
+obj-y += vibrator/cs40l2x/
+obj-y += input/wacom/
+obj-y += sensors/vl53l5/
+obj-y += vibrator/common/
+obj-y += vibrator/maxim/
+obj-y += input/touchscreen/nt36xxx/
+obj-y += usb/notify/
+obj-y += nfc/qti/
