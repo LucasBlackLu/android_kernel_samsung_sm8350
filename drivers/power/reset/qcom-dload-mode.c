@@ -69,6 +69,19 @@ static int set_download_mode(enum qcom_download_mode mode)
 	return 0;
 }
 
+#if IS_ENABLED(CONFIG_SEC_DEBUG)
+void set_dload_mode(int on)
+{
+	if (on)
+		set_download_mode(QCOM_DOWNLOAD_FULLDUMP);
+	else
+		set_download_mode(QCOM_DOWNLOAD_NODUMP);
+
+	pr_err("set_dload_mode <%d>\n", on);
+}
+EXPORT_SYMBOL(set_dload_mode);
+#endif
+
 static int set_dump_mode(enum qcom_download_mode mode)
 {
 	int ret = 0, temp;

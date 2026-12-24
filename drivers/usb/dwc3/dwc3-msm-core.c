@@ -6206,6 +6206,12 @@ int dwc3_msm_release_ss_lane(struct device *dev, bool dp_connected, int lanes, i
 }
 EXPORT_SYMBOL(dwc3_msm_release_ss_lane);
 
+int dwc3_restart_usb_host_mode(int lanes)
+{
+	return 0;
+}
+EXPORT_SYMBOL(dwc3_restart_usb_host_mode);
+
 static int dwc3_msm_restart_usb_host(struct dwc3_msm *mdwc)
 {
 	struct dwc3 *dwc = platform_get_drvdata(mdwc->dwc3);

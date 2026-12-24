@@ -41,6 +41,17 @@
 
 static struct msm_watchdog_data *wdog_data;
 
+#if IS_ENABLED(CONFIG_SEC_DEBUG)
+void emerg_pet_watchdog(void)
+{
+	if (wdog_data && wdog_data->enabled) {
+		wdog_data->ops->enable_wdt(1, wdog_data);
+		wdog_data->ops->reset_wdt(wdog_data);
+	}
+}
+EXPORT_SYMBOL(emerg_pet_watchdog);
+#endif
+
 static void qcom_wdt_dump_cpu_alive_mask(struct msm_watchdog_data *wdog_dd)
 {
 	static char alive_mask_buf[MASK_SIZE];
