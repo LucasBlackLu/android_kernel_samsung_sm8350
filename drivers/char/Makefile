@@ -43,3 +43,6 @@ obj-$(CONFIG_PS3_FLASH)		+= ps3flash.o
 obj-$(CONFIG_XILLYBUS_CLASS)	+= xillybus/
 obj-$(CONFIG_POWERNV_OP_PANEL)	+= powernv-op-panel.o
 obj-$(CONFIG_ADI)		+= adi.o
+
+# --- qcom-r70 additions for files not in common ---
+obj-$(CONFIG_MSM_RDBG) += rdbg.o

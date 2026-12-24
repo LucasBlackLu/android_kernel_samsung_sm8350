@@ -18,3 +18,8 @@ obj-$(CONFIG_STM_SOURCE_FTRACE)		+= stm_ftrace.o
 stm_console-y		:= console.o
 stm_heartbeat-y		:= heartbeat.o
 stm_ftrace-y		:= ftrace.o
+
+# --- qcom-r70 additions for files not in common ---
+obj-$(CONFIG_STM_PROTO_OST) += stm_p_ost.o
+stm_p_ost-objs += p_ost.o
+obj-$(CONFIG_STM_PASSTHROUGH) += stm_passthrough.o

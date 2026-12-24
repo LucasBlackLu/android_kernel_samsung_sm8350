@@ -41,3 +41,6 @@ obj-y += analogix/
 obj-y += cadence/
 obj-y += imx/
 obj-y += synopsys/
+
+# --- qcom-r70 additions for files not in common ---
+obj-$(CONFIG_DRM_LT9611UXC) += lt9611uxc.o

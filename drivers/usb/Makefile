@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0
+obj-y += redriver/
 #
 # Makefile for the kernel USB device drivers.
 #

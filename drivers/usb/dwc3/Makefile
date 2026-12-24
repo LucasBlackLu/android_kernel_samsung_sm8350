@@ -56,3 +56,7 @@ obj-$(CONFIG_USB_DWC3_IMX8MP)		+= dwc3-imx8mp.o
 obj-$(CONFIG_USB_DWC3_XILINX)		+= dwc3-xilinx.o
 obj-$(CONFIG_USB_DWC3_OCTEON)		+= dwc3-octeon.o
 obj-$(CONFIG_USB_DWC3_RTK)		+= dwc3-rtk.o
+
+# --- qcom-r70 additions for files not in common ---
+obj-$(CONFIG_USB_DWC3_MSM) += dwc3-msm.o
+dwc3-msm-objs += debug_ipc.o dwc3-msm-core.o dwc3-msm-ops.o

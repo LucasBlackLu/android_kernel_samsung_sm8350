@@ -90,3 +90,7 @@ obj-$(CONFIG_FUJITSU_ES) += fjes/
 obj-$(CONFIG_USB4_NET) += thunderbolt/
 obj-$(CONFIG_NETDEVSIM) += netdevsim/
 obj-$(CONFIG_NET_FAILOVER) += net_failover.o
+
+# --- qcom-r70 additions for files not in common ---
+obj-$(CONFIG_DP83867_PHY) += phy/dp83867.o
+obj-$(CONFIG_FAILOVER) += failover.o
