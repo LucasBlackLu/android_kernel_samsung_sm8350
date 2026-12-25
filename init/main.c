@@ -189,6 +189,24 @@ static int __init set_reset_devices(char *str)
 
 __setup("reset_devices", set_reset_devices);
 
+static bool init_debug;
+
+static int __init set_init_debug(char *val)
+{
+	int tmp = init_debug;
+
+	if (get_option(&val, &tmp))
+		init_debug = !!tmp;
+
+	return 0;
+}
+__setup("init_debug=", set_init_debug);
+
+bool is_init_debug_enabled(void)
+{
+	return init_debug;
+}
+
 static const char *argv_init[MAX_INIT_ARGS+2] = { "init", NULL, };
 const char *envp_init[MAX_INIT_ENVS+2] = { "HOME=/", "TERM=linux", NULL, };
 static const char *panic_later, *panic_param;
