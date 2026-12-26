@@ -7,3 +7,4 @@
 KBUILD_CFLAGS += -Wno-unused-variable -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-frame-larger-than=
 
 obj-$(CONFIG_SENSORS_TSL2510)		+= tsl2510.o
+obj-$(CONFIG_SENSORS_TCS3407)		+= tcs3407.o
