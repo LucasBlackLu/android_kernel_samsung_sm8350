@@ -6,6 +6,17 @@ config DIRECT_CHARGING
 	 Direct charging models should enable this charging option.
 	 it include some charging scenario for direct charging models.
 
+config DUAL_BATTERY
+    tristate "support for dual battery model"
+    help
+	  Say Y here to enable support for dual battery
+
+config DUAL_BATTERY_CELL_SENSING
+    bool "DUAL BATTERY CELLSENSING support"
+    depends on DUAL_BATTERY
+    help
+      Say Y here to enable support for cell sensing of dual battery
+
 
 menu "Samsung Battery Common drivers"
 
